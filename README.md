@@ -5,6 +5,7 @@
 [![tests](https://github.com/Vishwas-Chakilam/ReinforcedTraffic/actions/workflows/tests.yml/badge.svg)](https://github.com/Vishwas-Chakilam/ReinforcedTraffic/actions/workflows/tests.yml)
 ![Python 3.10 to 3.13](https://img.shields.io/badge/python-3.10%20to%203.13-3776ab)
 ![SUMO 1.29](https://img.shields.io/badge/SUMO-1.29-2f7d32)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 ![The same vehicles under two controllers. The south-east queue grows under the native program and stays shorter under the trained policy.](docs/replay.gif)
 
@@ -160,4 +161,6 @@ New to the code? Read `controllers.py` first, then `scenario.py`, `signals.py`, 
 
 ReinforcedTraffic began in April 2025 as a team project at the Institute of Aeronautical Engineering, Hyderabad. The original map, trips, code, models and slides are in [`college-2025/`](college-2025/ABOUT.md), along with what we learned by reproducing the results. The current version was rebuilt with AI assistance from Claude Code.
 
-Map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, available under the Open Database License. Simulation by [Eclipse SUMO](https://eclipse.dev/sumo/).
+## License
+
+The code is under the [MIT License](LICENSE). The junction map is not: it is map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, available under the Open Database License. Simulation by [Eclipse SUMO](https://eclipse.dev/sumo/).
