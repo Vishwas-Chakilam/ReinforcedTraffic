@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReinforcedTraffic Lab</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header>
+  <h1>ReinforcedTraffic Lab</h1>
+  <nav role="tablist" aria-label="Sections">
+    <button role="tab" id="tab-lab" aria-controls="lab" aria-selected="true">Compare</button>
+    <button role="tab" id="tab-bench" aria-controls="bench" aria-selected="false">Benchmark</button>
+    <button role="tab" id="tab-about" aria-controls="about" aria-selected="false">The junction</button>
+  </nav>
+</header>
+
+<main id="lab" role="tabpanel" aria-labelledby="tab-lab">
+  <form id="controls" autocomplete="off">
+    <label class="field">Traffic
+      <select id="preset"></select>
+    </label>
+    <p id="preset-about" class="note"></p>
+
+    <div id="demand">
+      <label class="field">Vehicles per hour <output id="volume-out"></output>
+        <input type="range" id="volume" min="400" max="4000" step="100">
+      </label>
+      <fieldset>
+        <legend>Where they come from</legend>
+        <div id="shares"></div>
+      </fieldset>
+      <label class="field">Drivers turning right <output id="right-out"></output>
+        <input type="range" id="right" min="0" max="60" step="5">
+      </label>
+      <label class="field">Two-wheelers <output id="two-out"></output>
+        <input type="range" id="two" min="0" max="80" step="10">
+      </label>
+      <div class="pair">
+        <label class="field">Surge on
+          <select id="surge"></select>
+        </label>
+        <label class="field">Surge size
+          <select id="surge-factor">
+            <option value="1.5">1.5x</option><option value="2">2x</option><option value="3">3x</option><option value="4">4x</option>
+          </select>
+        </label>
+      </div>
+      <label class="field">Minutes of traffic
+        <select id="minutes"><option>5</option><option>10</option><option>15</option><option>20</option><option>30</option></select>
+      </label>
+    </div>
+    <label class="field">Traffic seed
+      <input type="number" id="seed" min="0" max="1000000" step="1" value="1">
+    </label>
+
+    <fieldset class="side a">
+      <legend><i class="key a"></i>Controller A</legend>
+      <select id="ctl-a" aria-label="Controller A"></select>
+      <label class="field inline">Minimum green (s) <input type="number" id="mg-a" min="5" max="60"></label>
+    </fieldset>
+    <fieldset class="side b">
+      <legend><i class="key b"></i>Controller B</legend>
+      <select id="ctl-b" aria-label="Controller B"></select>
+      <label class="field inline">Minimum green (s) <input type="number" id="mg-b" min="5" max="60"></label>
+    </fieldset>
+    <button type="submit" id="run">Run comparison</button>
+    <p id="status" role="status" aria-live="polite"></p>
+  </form>
+
+  <div id="results">
+    <section id="empty">
+      <h2>Same traffic, two controllers</h2>
+      <p>Pick a traffic pattern and two controllers, then run them. Both face the same vehicles, arriving at the same moments. A run usually takes well under a minute.</p>
+    </section>
+    <div id="filled" hidden>
+      <section id="verdict"></section>
+      <section>
+        <div class="views" id="maps">
+          <figure><figcaption><i class="key a"></i><span id="name-a"></span><span id="live-a" class="live"></span></figcaption><canvas id="map-a" role="img" aria-label="Replay of controller A"></canvas></figure>
+          <figure><figcaption><i class="key b"></i><span id="name-b"></span><span id="live-b" class="live"></span></figcaption><canvas id="map-b" role="img" aria-label="Replay of controller B"></canvas></figure>
+        </div>
+        <div class="player">
+          <button type="button" id="play">Play</button>
+          <input type="range" id="scrub" min="0" value="0" step="1" aria-label="Time in the run">
+          <span id="clock"></span>
+          <select id="speed" aria-label="Playback speed"><option value="1">1x</option><option value="4">4x</option><option value="10" selected>10x</option><option value="30">30x</option></select>
+          <select id="zoom" aria-label="Zoom"><option value="close">Close</option><option value="wide">Wide</option></select>
+        </div>
+        <p class="legend"><i class="car moving"></i>moving <i class="car queued"></i>queued, under 5 km/h <span>The bar at each stop line shows its signal: solid green, short yellow, or a hollow red outline.</span></p>
+      </section>
+      <section>
+        <h2>Queue on each approach</h2>
+        <p class="note">Vehicles queued, including those that could not enter the map. The strips show each approach's signal. Click a chart to jump there.</p>
+        <div id="charts"></div>
+      </section>
+      <section>
+        <h2>Why it switched</h2>
+        <div class="views" id="logs"></div>
+      </section>
+    </div>
+    <section id="history" hidden>
+      <h2>Your runs</h2>
+      <div class="scroll"><table><thead><tr><th>Run</th><th>What changed</th><th>A</th><th class="num">Delay</th><th>B</th><th class="num">Delay</th><th></th></tr></thead><tbody></tbody></table></div>
+    </section>
+  </div>
+</main>
+
+<main id="bench" role="tabpanel" aria-labelledby="tab-bench" hidden></main>
+<main id="about" role="tabpanel" aria-labelledby="tab-about" hidden>
+  <article>
+    <h2>One junction, not eight signals</h2>
+    <p>The map comes from OpenStreetMap by way of the 2025 college project this Lab grew out of. It holds eight signals around Hitech City Junction. Four stand at the main approaches and four on the slip roads.</p>
+    <p>As imported, all eight run the same 90-second program at the same moment. Every main approach is green together for 79 seconds, and drivers sort out the crossing by giving way. That is the <b>Native program</b> in this Lab.</p>
+    <p>Every other controller treats the four main signals as one junction. It chooses a <b>stage</b>, the set of approaches that go together: either opposing pair, or one approach alone. The slip roads keep their native program in every run.</p>
+    <h2>Rules no controller can break</h2>
+    <p>A shared engine sits between the controllers and the lights. It holds each green for the minimum time, then shows 4 seconds of yellow and 2 seconds of all-red before a conflicting approach starts. An approach with queued vehicles must be served once it has been red for 120 seconds, or as soon after that as a switch is allowed.</p>
+    <h2>What delay means here</h2>
+    <p>Delay is the time a trip loses compared with driving freely, plus any time spent waiting to enter the map. Every vehicle in the demand counts, including those that never finish. An average over completed trips alone can make gridlock look good.</p>
+    <h2>What this cannot tell you</h2>
+    <p>Nobody has counted traffic at the real junction for this project. Volumes and turning shares are assumptions you can change. The imported map also lost its left-hand-driving setting. On the south-east approach that leaves one lane for everyone going straight or right. Read results as comparisons between controllers on this model, not as forecasts for Hyderabad.</p>
+  </article>
+</main>
+<div id="tip" role="tooltip" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+{
+ "site": "hitech",
+ "scenarios": 8,
+ "seeds_from": 15000,
+ "results": {
+  "fixed": [
+   {
+    "greens": [
+     20,
+     35
+    ],
+    "mean_delay_s": 44.5
+   },
+   {
+    "greens": [
+     15,
+     25
+    ],
+    "mean_delay_s": 44.84
+   },
+   {
+    "greens": [
+     15,
+     30
+    ],
+    "mean_delay_s": 45.17
+   },
+   {
+    "greens": [
+     20,
+     25
+    ],
+    "mean_delay_s": 45.38
+   },
+   {
+    "greens": [
+     10,
+     20
+    ],
+    "mean_delay_s": 45.6
+   },
+   {
+    "greens": [
+     15,
+     20
+    ],
+    "mean_delay_s": 45.79
+   },
+   {
+    "greens": [
+     10,
+     15
+    ],
+    "mean_delay_s": 45.89
+   },
+   {
+    "greens": [
+     10,
+     25
+    ],
+    "mean_delay_s": 49.7
+   }
+  ],
+  "pressure": [
+   {
+    "moving_weight": 0.5,
+    "margin": 0.0,
+    "mean_delay_s": 39.81
+   },
+   {
+    "moving_weight": 0.5,
+    "margin": 2.0,
+    "mean_delay_s": 40.84
+   },
+   {
+    "moving_weight": 1.0,
+    "margin": 0.0,
+    "mean_delay_s": 41.91
+   },
+   {
+    "moving_weight": 1.0,
+    "margin": 2.0,
+    "mean_delay_s": 43.22
+   }
+  ]
+ }
+}

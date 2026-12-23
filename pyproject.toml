@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reinforced-traffic"
+version = "2.0.0"
+description = "A laptop-sized workbench for comparing traffic-signal controllers on Hyderabad's Hitech City Junction in SUMO."
+readme = "README.md"
+requires-python = ">=3.10,<3.14"
+authors = [
+  { name = "The ReinforcedTraffic team" },
+]
+dependencies = [
+  "numpy>=1.26",
+  "eclipse-sumo==1.29.0",
+  "libsumo==1.29.0",
+  "traci==1.29.0",
+  "sumolib==1.29.0",
+  # libsumo's gdal.dll needs Microsoft's OpenMP runtime, which a stock Windows install lacks.
+  "msvc-runtime; sys_platform == 'win32'",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "gymnasium>=1.0"]
+gym = ["gymnasium>=1.0"]
+
+[project.scripts]
+rtraffic = "rtraffic.cli:main"
+
+[tool.setuptools]
+packages = ["rtraffic"]
+
+[tool.setuptools.package-data]
+rtraffic = ["web/*", "data/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

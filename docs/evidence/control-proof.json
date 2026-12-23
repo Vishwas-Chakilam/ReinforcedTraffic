@@ -1,0 +1,169 @@
+{
+ "scenario": {
+  "name": "busy",
+  "site": "hitech",
+  "demand": "generated",
+  "volume": 2600,
+  "shares": {},
+  "right_turns": 0.25,
+  "left_turns": 0.15,
+  "two_wheelers": 0.0,
+  "surge_approach": null,
+  "surge_factor": 1.0,
+  "minutes": 15.0,
+  "clearance_minutes": 10.0
+ },
+ "seed": 7,
+ "demand_fingerprint": "e5b8bb51f9236363",
+ "decision_at": 180,
+ "window": [
+  180,
+  225
+ ],
+ "hold": "NE+SW",
+ "switch": "NE+SW -> NW+SE",
+ "first_different_signal": 180,
+ "first_different_vehicle": 180,
+ "identical_until": 180,
+ "approaches": {
+  "NE": {
+   "hold": {
+    "signal": "ggggggggggggggggggggggggggggggggggggggggggggg",
+    "crossed": 9,
+    "queue_at_end": 0
+   },
+   "switch": {
+    "signal": "yyyyrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+    "crossed": 0,
+    "queue_at_end": 4
+   },
+   "crossed_only_if_held": [
+    "NE.22",
+    "NE.23",
+    "NE.24",
+    "NE.25",
+    "NE.27",
+    "NE.28",
+    "NE.29",
+    "NE.31",
+    "NE.32"
+   ],
+   "crossed_only_if_switched": []
+  },
+  "SE": {
+   "hold": {
+    "signal": "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+    "crossed": 0,
+    "queue_at_end": 16
+   },
+   "switch": {
+    "signal": "rrrrrrggggggggggggggggggggggggggggggggggggggg",
+    "crossed": 3,
+    "queue_at_end": 13
+   },
+   "crossed_only_if_held": [],
+   "crossed_only_if_switched": [
+    "SE.0",
+    "SE.1",
+    "SE.4"
+   ]
+  },
+  "SW": {
+   "hold": {
+    "signal": "ggggggggggggggggggggggggggggggggggggggggggggg",
+    "crossed": 9,
+    "queue_at_end": 0
+   },
+   "switch": {
+    "signal": "yyyyrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+    "crossed": 0,
+    "queue_at_end": 7
+   },
+   "crossed_only_if_held": [
+    "SW.12",
+    "SW.15",
+    "SW.16",
+    "SW.17",
+    "SW.19",
+    "SW.20",
+    "SW.22",
+    "SW.23",
+    "SW.24"
+   ],
+   "crossed_only_if_switched": []
+  },
+  "NW": {
+   "hold": {
+    "signal": "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+    "crossed": 0,
+    "queue_at_end": 18
+   },
+   "switch": {
+    "signal": "rrrrrrggggggggggggggggggggggggggggggggggggggg",
+    "crossed": 22,
+    "queue_at_end": 0
+   },
+   "crossed_only_if_held": [],
+   "crossed_only_if_switched": [
+    "NW.0",
+    "NW.2",
+    "NW.3",
+    "NW.4",
+    "NW.6",
+    "NW.8",
+    "NW.9",
+    "NW.10",
+    "NW.11",
+    "NW.12",
+    "NW.13",
+    "NW.14",
+    "NW.15",
+    "NW.16",
+    "NW.17",
+    "NW.18",
+    "NW.19",
+    "NW.20",
+    "NW.21",
+    "NW.22",
+    "NW.23",
+    "NW.24"
+   ]
+  }
+ },
+ "safety": {
+  "hold": {
+   "conflicting_green_seconds": 0,
+   "greens_without_yellow": 0,
+   "shortest_green": null,
+   "shortest_yellow": null,
+   "shortest_all_red_between_conflicts": null,
+   "green_seconds": {
+    "NE": 255,
+    "SE": 0,
+    "SW": 255,
+    "NW": 0
+   },
+   "seconds_with_no_green": 0
+  },
+  "switch": {
+   "conflicting_green_seconds": 0,
+   "greens_without_yellow": 0,
+   "shortest_green": 180,
+   "shortest_yellow": 4,
+   "shortest_all_red_between_conflicts": 2,
+   "green_seconds": {
+    "NE": 180,
+    "SE": 70,
+    "SW": 180,
+    "NW": 70
+   },
+   "seconds_with_no_green": 6
+  }
+ },
+ "unchanged_signals": [
+  "4331878160",
+  "4331878177",
+  "4331878184",
+  "4331884704"
+ ]
+}

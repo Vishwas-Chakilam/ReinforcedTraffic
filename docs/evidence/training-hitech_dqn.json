@@ -1,0 +1,57 @@
+{
+  "site": "hitech",
+  "seed": 0,
+  "episodes": 420,
+  "decisions": 37881,
+  "curve": [
+    {
+      "episodes": 64,
+      "decisions": 5951,
+      "validation_delay_s": 51.65,
+      "wall_s": 54.5
+    },
+    {
+      "episodes": 120,
+      "decisions": 11178,
+      "validation_delay_s": 49.77,
+      "wall_s": 105.8
+    },
+    {
+      "episodes": 184,
+      "decisions": 16861,
+      "validation_delay_s": 39.61,
+      "wall_s": 159.2
+    },
+    {
+      "episodes": 240,
+      "decisions": 22009,
+      "validation_delay_s": 36.04,
+      "wall_s": 207.3
+    },
+    {
+      "episodes": 304,
+      "decisions": 27678,
+      "validation_delay_s": 35.71,
+      "wall_s": 251.5
+    },
+    {
+      "episodes": 360,
+      "decisions": 32563,
+      "validation_delay_s": 35.85,
+      "wall_s": 298.7
+    },
+    {
+      "episodes": 420,
+      "decisions": 37881,
+      "validation_delay_s": 35.7,
+      "wall_s": 350.8
+    }
+  ],
+  "best_validation_delay_s": 35.7,
+  "gamma": 0.985,
+  "n_step": 4,
+  "learning_rate": 0.0005,
+  "sumo_version": "1.29.0",
+  "wall_s": 350.8,
+  "best_at_episode": 420
+}
