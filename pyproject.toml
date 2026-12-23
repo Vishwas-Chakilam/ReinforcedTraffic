@@ -14,6 +14,8 @@ authors = [
 dependencies = [
   "numpy>=1.26",
   "eclipse-sumo==1.29.0",
+  # On Linux, SUMO loads shared libraries from sumo-data by exact name, and 1.29.0.1 renamed them.
+  "sumo-data==1.29.0",
   "libsumo==1.29.0",
   "traci==1.29.0",
   "sumolib==1.29.0",

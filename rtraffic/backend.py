@@ -52,7 +52,11 @@ def tool_env() -> dict:
 def _libsumo():
     """Return (module, None), or (None, why it could not be loaded)."""
     os.environ["SUMO_HOME"] = str(sumo_home())
-    os.environ.setdefault("LIBSUMO_AS_TRACI", "quiet")
+    # libsumo imports traci. Load the real traci first, or the fallback would be left half-loaded.
+    os.environ.pop("LIBSUMO_AS_TRACI", None)
+    import traci  # noqa: F401
+
+    os.environ["LIBSUMO_AS_TRACI"] = "quiet"
     if hasattr(os, "add_dll_directory"):
         for folder in (sumo_home() / "bin", Path(sys.prefix), Path(sys.prefix) / "Scripts"):
             if folder.exists():
@@ -64,6 +68,8 @@ def _libsumo():
         return libsumo, None
     except Exception as exc:  # a missing DLL raises ImportError, a bad build can raise others
         return None, f"{type(exc).__name__}: {exc}"
+    finally:
+        os.environ.pop("LIBSUMO_AS_TRACI", None)
 
 
 def backend_name(gui: bool = False) -> str:

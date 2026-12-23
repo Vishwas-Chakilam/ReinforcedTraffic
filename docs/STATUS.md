@@ -11,7 +11,7 @@ Checked on Windows 11 with Python 3.12 and SUMO 1.29.0:
 | Install in an empty folder | `python -m venv .venv`, `pip install .` | Works, 100 s |
 | Demo | `rtraffic` | Four controllers, one seed, 5 s |
 | Lab | `rtraffic lab` | Run, replay and Benchmark tab work in Edge from the clean install |
-| Tests | `pytest` | 77 passed |
+| Tests | `pytest` | 79 passed. Also 79 on Ubuntu with Python 3.10. GitHub repeats them on Windows and Ubuntu after every push |
 | Train, resume, compare | `rtraffic train`, `train --resume`, `compare --checkpoint` | 16 episodes, then 16 more: the weights keep changing and the checkpoint reloads |
 | Control changes traffic | `rtraffic prove` | Works from the clean install. Saved in `evidence/control-proof.json` |
 | Reproduce part of the benchmark | `rtraffic compare --scenario surge --seeds 5` | From the clean install, all 20 runs match the published rows exactly |
@@ -21,7 +21,7 @@ An earlier build also installed and ran on Python 3.13, and passed `rtraffic doc
 
 ## Not checked
 
-- Linux and macOS. `.github/workflows/tests.yml` is written but has never run.
+- macOS, and the Lab in a browser on Linux.
 - Whether a second training seed gives a policy as good as this one.
 - Real traffic. There are no observed counts for this junction.
 
